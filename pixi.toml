@@ -1,0 +1,36 @@
+[project]
+name = "worddoc-refresher"
+version = "0.1.0"
+description = "Consolidate fragmented placeholders in Word documents for LLM text replacement"
+authors = ["AI Engineer"]
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "osx-64", "linux-64", "win-64"]
+
+[dependencies]
+python = ">=3.10,<3.13"
+python-docx = ">=1.1.0"
+
+[feature.dev.dependencies]
+pytest = ">=7.4.0"
+pytest-cov = ">=4.1.0"
+black = ">=23.0.0"
+ruff = ">=0.1.0"
+
+[tasks]
+# Core tasks
+refresh = "python -m worddoc_refresher.cli"
+test = "pytest tests/ -v"
+test-cov = "pytest tests/ --cov=src/worddoc_refresher --cov-report=html"
+
+# Code quality
+lint = "ruff check src/ tests/"
+format = "black src/ tests/"
+format-check = "black --check src/ tests/"
+
+# Development
+install-dev = "pip install -e ."
+
+[environments]
+default = { solve-group = "default" }
+dev = { features = ["dev"], solve-group = "default" }
+
