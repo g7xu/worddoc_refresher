@@ -1,4 +1,4 @@
-[project]
+[workspace]
 name = "worddoc-refresher"
 version = "0.1.0"
 description = "Consolidate fragmented placeholders in Word documents for LLM text replacement"
@@ -9,6 +9,10 @@ platforms = ["osx-arm64", "osx-64", "linux-64", "win-64"]
 [dependencies]
 python = ">=3.10,<3.13"
 python-docx = ">=1.1.0"
+pip = ">=23.0"
+
+[pypi-dependencies]
+worddoc-refresher = { path = ".", editable = true }
 
 [feature.dev.dependencies]
 pytest = ">=7.4.0"
